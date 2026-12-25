@@ -15,7 +15,7 @@ An interactive, cogitator-style atlas of Warhammer 40,000 Space Marine implants.
 
 ## Built with
 
-Plain HTML, CSS and JavaScript, no build step: inline SVG, Canvas 2D and the Web Audio API.
+Inline SVG, Canvas 2D and Web Audio API. No frameworks, no build step.
 
 ## Lore accuracy
 
