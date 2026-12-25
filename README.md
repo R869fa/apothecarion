@@ -10,7 +10,7 @@ An interactive, cogitator-style atlas of Warhammer 40,000 Space Marine implants.
 - Clickable organs with gradual zoom, schematic drawing, function and risk
 - Surgery sequence from age 10 to 18, with a simulated rejection rate
 - Twin-heart telemetry (Rest, Combat, Critical damage) with synthesized sound
-- Nine loyalist chapters, with their lost or altered organs
+- Nine chapters, with their lost or altered organs
 - Animated DNA background that reacts to damaged gene-seed
 
 ## Built with
