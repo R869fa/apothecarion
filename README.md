@@ -24,3 +24,7 @@ Summaries rely on community references such as Lexicanum and should be checked a
 ## Disclaimer
 
 Unofficial, non-commercial fan project, not affiliated with Games Workshop. Warhammer 40,000 and related names belong to Games Workshop. Body illustration generated with AI.
+
+## Corrections
+
+If any information here is wrong, DM me on Discord: **wood_ls9**
