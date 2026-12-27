@@ -80,3 +80,6 @@ button:focus-visible,input:focus-visible,.m:focus-visible{outline:2px solid #e8f
 #list button.alt{border-style:dashed}
 #imgalt{margin:0;padding:10px;border:1px dashed #7dffa0;background:#050e08}
 .noimg #stage image{display:none}
+a.gh{display:inline-block;font:inherit;color:var(--c);border:1px solid var(--d);padding:6px 12px;text-decoration:none;letter-spacing:1px}
+a.gh:hover{background:var(--c);color:var(--bg)}
+a.gh:focus-visible{outline:2px solid var(--a);outline-offset:2px}
