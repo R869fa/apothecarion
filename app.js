@@ -382,7 +382,7 @@ const CH = {
     f: { 7: ['note', 'Works. Its link to the Red Thirst is debated.'] },
   },
   'Space Wolves': {
-    note: 'The Canis Helix brings the risk of the Wulfen curse. It is not one of the standard organs.',
+    note: 'The Canis Helix brings the risk of the Wulfen curse. It is not one of the standard organs. Fenrisian aspirants are often taken older than the usual 10–12, and drink of the Canis Helix before implantation begins.',
     p: 'Primaris note: the Canis Helix and the Curse of the Wulfen remain in Primaris Space Wolves.',
     f: {},
   },
