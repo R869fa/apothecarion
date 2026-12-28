@@ -23,8 +23,8 @@ const I = [
   ],
   [
     'Haemastamen',
-    512,
-    300,
+    455,
+    258,
     'Alters the blood to carry more oxygen and regulate the other implants.',
     'If it fails, the development of the whole set is compromised.',
   ],
@@ -382,7 +382,8 @@ const CH = {
     f: { 7: ['note', 'Works. Its link to the Red Thirst is debated.'] },
   },
   'Space Wolves': {
-    note: 'The Canis Helix brings the risk of the Wulfen curse. It is not one of the standard organs. Fenrisian aspirants are often taken older than the usual 10–12, and drink of the Canis Helix before implantation begins.',
+    note: 'The Canis Helix brings the risk of the Wulfen curse. It is not one of the standard organs.',
+    age: 'Fenrisian aspirants are often taken older than the usual 10–12, and drink of the Canis Helix before implantation begins.',
     p: 'Primaris note: the Canis Helix and the Curse of the Wulfen remain in Primaris Space Wolves.',
     f: {},
   },
@@ -490,7 +491,14 @@ left.insertAdjacentHTML(
 );
 function decorate() {
   const c = CH[chapter];
-  $('chn').textContent = c.note + (view === 'p' && c.p ? '\n' + c.p : '');
+  $('chn').textContent = c.note;
+  if (c.age) {
+    const em = document.createElement('strong');
+    em.className = 'agenote';
+    em.textContent = c.age;
+    $('chn').append(em);
+  }
+  if (view === 'p' && c.p) $('chn').append((c.age ? '' : '\n') + c.p);
   $('chn').style.whiteSpace = 'pre-line';
   showChapter(chapter);
   $('chbox').style.borderLeft = '6px solid ' + COLORS[chapter][2];

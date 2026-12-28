@@ -24,7 +24,7 @@ aside{flex:2 1 280px}
 .m text{fill:var(--t);font-size:17px;text-anchor:middle}
 .m.p circle{stroke:var(--a)}
 
-.m.on text{fill:#000}
+.m.on circle{stroke-width:4}
 .heart{transform-box:fill-box;transform-origin:center;animation:b 1.1s infinite}
 .h2{animation-delay:.28s}
 @keyframes b{0%,30%,100%{transform:scale(1)}10%{transform:scale(1.18)}}
@@ -36,7 +36,7 @@ svg .org{transition:opacity .5s}
 svg.z .org{opacity:.12}
 svg .in{transition:transform .5s}
 svg.z .in{transform:scale(.45)}
-.m.on{display:none}
+svg.z .m.on{display:none}
 #fig{display:flex;gap:12px;align-items:center;margin:8px 0}
 #fig svg{width:150px;height:150px;flex:none;border:1px solid var(--d);background:#07170d;padding:6px}
 .t{animation:pl 1.4s infinite}
@@ -83,3 +83,4 @@ button:focus-visible,input:focus-visible,.m:focus-visible{outline:2px solid #e8f
 a.gh{display:inline-block;font:inherit;color:var(--c);border:1px solid var(--d);padding:6px 12px;text-decoration:none;letter-spacing:1px}
 a.gh:hover{background:var(--c);color:var(--bg)}
 a.gh:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.agenote{display:block;margin:6px 0;padding:4px 8px;border-left:3px solid #ffc04d;color:#ffc04d}
