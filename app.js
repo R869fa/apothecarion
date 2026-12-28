@@ -206,7 +206,7 @@ function body(primaris) {
       : `<g class="m ${i > 18 ? 'p' : ''}" data-i="${i}" role="button" tabindex="0" aria-label="${x[0]}" transform="translate(${x[1]} ${x[2]})"><g class="in"><circle r="15"/><text y="6">${i + 1}</text></g></g>`,
   ).join('');
   const k = primaris ? 1 : 0.9;
-  return `<svg viewBox="0 0 864 1182" role="group" aria-label="${primaris ? 'Primaris' : 'Firstborn'} body"><g transform="translate(${432 * (1 - k)} ${1152 * (1 - k)}) scale(${k})"><image href="corpo.png" width="864" height="1152"/>${showO ? `<g class="org" transform="translate(432 305) scale(1.7) translate(-200 -240)" stroke="#7dffa0" stroke-opacity=".8">${organs}</g>` : ''}${marks}<g class="here"></g></g><text x="432" y="1174" fill="#7dffa0" text-anchor="middle" font-size="32">${primaris ? 'PRIMARIS' : 'FIRSTBORN'}</text></svg>`;
+  return `<svg viewBox="0 0 864 1182" role="group" aria-label="${primaris ? 'Primaris' : 'Firstborn'} body"><g transform="translate(${432 * (1 - k)} ${1152 * (1 - k)}) scale(${k})"><image href="corpo.png" width="864" height="1152"/>${showO ? `<g class="org" transform="translate(432 305) scale(1.7) translate(-200 -240)" stroke="#7dffa0" stroke-opacity=".8">${organs}</g>` : ''}${marks}<g class="here"></g></g><text class="lbl" x="432" y="1174" fill="#7dffa0" text-anchor="middle" font-size="32">${primaris ? 'PRIMARIS' : 'FIRSTBORN'}</text></svg>`;
 }
 let zoomed = false,
   gen = 0;
@@ -221,7 +221,7 @@ function focusOn() {
     const can = zoomed && (cur < 19 || pr);
     s.classList.toggle('z', can);
     s.querySelector('.here').innerHTML = can
-      ? `<g transform="translate(${x[1] - 32} ${x[2] - 32}) scale(.64)"><circle cx="50" cy="50" r="62" fill="#050e08" fill-opacity=".8" stroke="#e8ff6a" stroke-width="2" class="t"/>${ART[cur]}</g>`
+      ? `<g class="zov" transform="translate(${x[1] - 32} ${x[2] - 32}) scale(.64)"><circle cx="50" cy="50" r="62" fill="#050e08" fill-opacity=".8" stroke="#e8ff6a" stroke-width="2" class="t"/>${ART[cur]}</g>`
       : '';
     const to = can
       ? [432 * (1 - k) + k * x[1] - 130, H * (1 - k) + k * x[2] - 173, 260, 346]
@@ -1104,4 +1104,32 @@ render();
       }
     }).observe(document.body, { childList: true });
   }
+})();
+
+/* ---------- light and dark mode ---------- */
+(() => {
+  const root = document.documentElement;
+  const buttons = [];
+  const set = (light) => {
+    root.classList.toggle('light', light);
+    buttons.forEach((b) => (b.textContent = light ? 'Dark mode' : 'Light mode'));
+    try {
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    } catch (e) {}
+  };
+  const add = (parent, before) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.onclick = () => set(!root.classList.contains('light'));
+    parent.insertBefore(b, before);
+    buttons.push(b);
+  };
+  add(document.querySelector('header'), document.querySelector('header .gh'));
+  // also on the boot screen, so nobody has to sit through the dark one first
+  if ($('boot')) add($('boot'), null);
+  let saved = null;
+  try {
+    saved = localStorage.getItem('theme');
+  } catch (e) {}
+  set(saved === 'light');
 })();

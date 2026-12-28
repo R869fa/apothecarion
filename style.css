@@ -84,3 +84,30 @@ a.gh{display:inline-block;font:inherit;color:var(--c);border:1px solid var(--d);
 a.gh:hover{background:var(--c);color:var(--bg)}
 a.gh:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 .agenote{display:block;margin:6px 0;padding:4px 8px;border-left:3px solid #ffc04d;color:#ffc04d}
+
+/* ---------- light mode ---------- */
+html.light{--c:#14532d;--d:#6f9a7c;--bg:#f4f1e6;--t:#14251a;--a:#6b4e00;color-scheme:light}
+html.light #card,html.light #jr,html.light #tm,html.light #chbox,html.light #imgalt{background:#fbf9f2}
+html.light #list button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+html.light .m circle{fill:#fbf9f2}
+html.light .m.alt circle{stroke:#8a5a00;fill:#ffe3a6}
+html.light .m.lost circle{stroke:#a8121c;fill:#ffd3d6}
+html.light #list button.alt{border-color:#8a5a00;color:#8a5a00}
+html.light #list button.lost{border-color:#a8121c;color:#a8121c}
+html.light .stat.ok{color:#14532d}
+html.light .stat.alt{color:#8a5a00}
+html.light .stat.lost{color:#a8121c}
+html.light .agenote{border-left-color:#8a5a00;color:#7a4f00}
+html.light small{opacity:.9}
+html.light svg image{opacity:.85}
+html.light svg.z image{opacity:.4}
+/* drawings made for a dark screen: flip the lightness and keep the hue */
+html.light svg image,html.light svg .org,html.light svg .zov,html.light #fig svg,html.light #dna,html.light #ecg{filter:invert(1) hue-rotate(180deg)}
+html.light #dna{opacity:.6;filter:invert(1) hue-rotate(180deg) brightness(.45)}
+html.light #ageS{accent-color:var(--c)}
+html.light #boot{background:var(--bg)}
+html.light svg .lbl{fill:var(--c)}
+html.light .em,html.light .be{filter:brightness(.55)}
+html.light #chm{background:#fbf9f2!important}
+html.light #chm [data-n=Standard]{background:#fbf9f2!important;color:#14251a!important}
+html.light body{-webkit-text-stroke:.35px currentColor}
